@@ -7,6 +7,8 @@ authors:
     given-names: Krishna
     email: pusuluri.krishna@gmail.com
 repository-code: "https://github.com/pusulurikrishna/AIAssistedLeanGuilleraPi2"
+version: "1.0.0"
+date-released: "2026-12-13"
 license: Apache-2.0
 keywords:
   - Lean 4
