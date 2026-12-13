@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "An AI-Assisted Lean 4 Formal Proof of Guillera's 1/pi^2 Series"
+message: "If you use this Lean 4 formalization of Guillera's 1/pi^2 identities, please cite this repository."
+type: software
+authors:
+  - family-names: Pusuluri
+    given-names: Krishna
+    email: pusuluri.krishna@gmail.com
+repository-code: "https://github.com/pusulurikrishna/AIAssistedLeanGuilleraPi2"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formal verification
+  - AI-assisted theorem proving
+  - Guillera identity
+  - Ramanujan-type series
+  - Wilf-Zeilberger
+  - Carlson theorem

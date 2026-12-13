@@ -1,0 +1,23 @@
+name = "GuilleraPi2Lean"
+version = "0.1.0"
+defaultTargets = ["GuilleraPi2Proof"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+
+[[lean_lib]]
+name = "GuilleraPi2Proof"
+roots = ["GuilleraPi2Proof"]
+
+[[lean_lib]]
+name = "GuilleraPi2"
+roots = ["GuilleraPi2"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

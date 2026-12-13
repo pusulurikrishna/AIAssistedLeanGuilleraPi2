@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\sloppy
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{AI-Assisted Lean~4 Formal Proofs of Guillera's \texorpdfstring{$1/\pi^2$}{1/pi\^{}2} Series}
+\author{Krishna Pusuluri \\ \texttt{pusuluri.krishna@gmail.com}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present completely unconditional (zero-hypothesis) Lean~4 formalizations of Jes\'us Guillera's two 2002 Ramanujan-type series for $1/\pi^2$:
+\[
+\sum_{n=0}^{\infty} \frac{120n^2 + 34n + 3}{2^{16n}} \binom{4n}{2n} \binom{2n}{n}^4 = \frac{32}{\pi^2},
+\qquad
+\sum_{n=0}^{\infty} (-1)^n \frac{820n^2 + 180n + 13}{2^{20n}} \binom{2n}{n}^5 = \frac{128}{\pi^2}.
+\]
+Developed using \textbf{Google Antigravity Orchestrator with Gemini~4 Neon}, the formalization adapts Guillera's pole-free Wilf--Zeilberger (WZ) pair and eliminates complex Stirling asymptotics---not currently in \texttt{Mathlib4}---via a Beta-integral prefactor bound, an elementary split-product strip estimate, a reusable periodic Carlson strip theorem, and finite diagonal WZ telescoping. Both theorems compile with zero \texttt{sorry}, zero \texttt{admit}, and zero custom axioms, depending strictly on Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. In keeping with a black-box verification workflow, the human author---who is not a specialist in these advanced mathematical fields---audited only the compact zero-hypothesis statements, axiom audit, and automated build/comparator gates, while the internal Lean proofs and technical exposition below were drafted by AI from the verified artifact.
+\end{abstract}
+
+\section{Formal Statements}
+Both identities are stated without hypotheses in \texttt{Challenge.lean} and proved unconditionally in \texttt{GuilleraPi2/GuilleraPi2Unconditional.lean} (exported cleanly by \texttt{Solution.lean}):
+\begin{flushleft}\small\ttfamily
+theorem guillera\_120\_series\_identity :\\
+\quad $\sum$'\ n : $\mathbb{N}$, (((120 * n \^{} 2 + 34 * n + 3 : $\mathbb{N}$) : $\mathbb{R}$) / (2 \^{} (16 * n) : $\mathbb{R}$)) *\\
+\qquad (Nat.centralBinom (2 * n) : $\mathbb{R}$) * (Nat.centralBinom n : $\mathbb{R}$) \^{} 4 = 32 / (Real.pi \^{} 2)\\[4pt]
+theorem guillera\_820\_series\_identity :\\
+\quad $\sum$'\ n : $\mathbb{N}$, ((-1 : $\mathbb{R}$) \^{} n * ((820 * n \^{} 2 + 180 * n + 13 : $\mathbb{N}$) : $\mathbb{R}$) / (2 \^{} (20 * n) : $\mathbb{R}$)) *\\
+\qquad (Nat.centralBinom n : $\mathbb{R}$) \^{} 5 = 128 / (Real.pi \^{} 2)
+\end{flushleft}
+
+\section{Proof Overview}
+Following Guillera~\cite{guillera2005}, on $\{k \in \mathbb{C} : \operatorname{Re}(k) > -1/2\}$ we define
+\[
+G(n,k) = \frac{1}{\pi}\,(120n^2 + 84nk + 34n + 10k + 3)\,
+\frac{\binom{2n}{n}^3}{2^{12n}}\,
+\left(\frac{\Gamma(k+\tfrac12)}{\Gamma(k+1)}\right)^2\,
+\frac{\left(\tfrac12-k\right)_{2n}}{(k+1)_n^2},
+\]
+together with the pole-free companion $F(0,k)=0$ and, for $n = m+1$,
+\[
+F(m+1,k) = \frac{256(m+1)^3}{\pi}\,
+\frac{\binom{2m+2}{m+1}^3}{2^{12(m+1)}}\,
+\left(\frac{\Gamma(k+\tfrac12)}{\Gamma(k+1)}\right)^2\,
+\frac{\left(\tfrac12-k\right)_{2m+1}}{(k+1)_{m+1}^2}.
+\]
+Note that writing the numerator factorial using the shifted Pochhammer symbol $(\tfrac12-k)_{2n}$ keeps all Gamma arguments in $\operatorname{Re}(z) > 0$.
+
+\begin{enumerate}
+\item \textbf{WZ Certificate:} Exact rational cancellation establishes $F(n+1,k)-F(n,k) = G(n,k+1)-G(n,k)$ for all $n\ge 0$ and $\operatorname{Re}(k) > -1/2$ (\texttt{g\_wz\_eq}).
+\item \textbf{Holomorphicity and $1$-Periodicity:} Compact geometric domination gives holomorphicity of $g(k)=\sum_{n=0}^{\infty} G(n,k)$ on $\operatorname{Re}(k)>-1/2$, while $F(N,k)\to 0$ implies $g(k+1)=g(k)$ (\texttt{gSum\_add\_one}).
+\item \textbf{Stirling-Free Strip Bound:} Using the complex Beta integral at $s=1/2$, we bound $\|\Gamma(k+\tfrac12)/\Gamma(k+1)\| \le \sqrt{\pi}$ on $\operatorname{Re}(k)\ge 0$ (\texttt{norm\_gPref\_le\_pi}). Splitting $\prod_{j=0}^{2n-1}(1+y^2/(j+1)^2)$ at $r=\min(2n,\lfloor|y|\rfloor)$ and using $\binom{2n}{n}^4 / 2^{12n} \le 16^{-n}$ yields $\|g(k)\| \le C e^{3|\operatorname{Im}k|}$ on $0\le\operatorname{Re}(k)\le 1$ (\texttt{norm\_gSum\_le}), well within $3 < 2\pi$.
+\item \textbf{Periodic Carlson \& First Identity:} Applying \texttt{periodic\_carlson\_strip} yields $g(0)=g(1/2)$. At $k=1/2$, $(\tfrac12-k)_{2n}=0$ for all $n\ge 1$, leaving $g(1/2)=G(0,1/2)=32/\pi^2$ (\texttt{gSum\_half}), proving \texttt{guillera\_120\_series\_identity}.
+\item \textbf{Diagonal Telescoping \& Second Identity:} Finite WZ telescoping gives
+\[
+\sum_{n=0}^{N-1}\bigl(G(n,n)+F(n+1,n)\bigr) = \sum_{n=0}^{N-1} G(n,0) + \sum_{k=0}^{N-1} F(N,k).
+\]
+Splitting $(\tfrac12-k)_{2N-1}$ at integer $0\le k < N$ gives $|(\tfrac12-k)_{2N-1}| \le (\tfrac12)_{2N}$, hence $\|F(N,k)\| \le 2048\cdot 8^{-N}$ uniformly on $0\le k < N$, so the tail sum tends to $0$ (\texttt{tendsto\_diag\_tail\_zero}). Evaluating $G(n,n)+F(n+1,n)$ gives one-quarter of the $820$-series term (\texttt{diag\_wz\_term\_eq}), proving \texttt{guillera\_820\_series\_identity}.
+\end{enumerate}
+
+\section{Methods: AI-Assisted Verification and Artifacts}
+Developed via \textbf{Google Antigravity Orchestrator with Gemini~4 Neon} on Lean~4 (\texttt{v4.37.0-rc2}) and \texttt{Mathlib4} (pinned at \texttt{6ac5f8c0c080241a2bb1a2241cbb1d5a067e4cd7}), with Python/SymPy used solely as an untrusted polynomial cross-check prior to Lean compilation. The human author followed a black-box verification workflow, auditing only the theorem statements in \texttt{Challenge.lean} and the automated gates.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+\textbf{File} & \textbf{Lines} & \textbf{Decls} & \textbf{Role} \\
+\midrule
+\texttt{GuilleraPi2/PeriodicCarlson.lean} & 417 & 19 & Reusable periodic Carlson theorem (\texttt{periodic\_carlson\_strip}) \\
+\texttt{GuilleraPi2/GuilleraPi2Unconditional.lean} & 1,977 & 72 & Pole-free WZ proofs of both $1/\pi^2$ identities \\
+\texttt{Challenge.lean} / \texttt{Solution.lean} & 30 / 26 & 2 & Palomar Comparator statement/solution surface \\
+\texttt{GuilleraPi2/AxiomAudit.lean} & 15 & 3 & \texttt{\#print axioms} checks (standard axioms only) \\
+\bottomrule
+\end{tabular}
+\caption{Verified repository metrics (\texttt{./scripts/verify\_lean.sh} passes with 5,944 jobs).}
+\end{table}
+
+\begin{thebibliography}{4}
+\bibitem{guillera2005}
+J.~Guillera, ``Some binomial series obtained by the WZ-method,'' \texttt{arXiv:math/0503345}, 2005 (also \emph{Adv.\ Appl.\ Math.} 29 (2002), 599--603).
+\bibitem{guillera2025}
+J.~Guillera, ``The WZ method and flawless WZ pairs,'' \texttt{arXiv:2503.00570}, 2025.
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich, ``The Lean~4 Theorem Prover and Programming Language,'' \emph{CADE-28}, LNCS 12699, Springer, pp.~625--635, 2021.
+\bibitem{mathlib}
+The mathlib Community, ``The Lean Mathematical Library,'' \emph{CPP 2020}, ACM, pp.~367--381, 2020.
+\end{thebibliography}
+
+\end{document}

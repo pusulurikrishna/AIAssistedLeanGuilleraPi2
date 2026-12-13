@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "AIAssistedLeanGuilleraPi2"
+  description: >-
+    Unconditional Lean 4 formalizations of Jesus Guillera's two 2002
+    Ramanujan-type central-binomial series identities for 32/pi^2 and
+    128/pi^2, using a pole-free WZ pair, Beta-integral and split-product
+    strip bounds, periodic Carlson's theorem, and finite diagonal WZ
+    telescoping.
+  authors:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Krishna Pusuluri <pusuluri.krishna@gmail.com>"
+
+classification:
+  arxiv: ["cs.LO", "math.NT"]
+  msc2020: ["03B35", "11Y60", "33C20"]
+
+sources:
+  - title: "Some binomial series obtained by the WZ-method"
+    authors:
+      - "Jesus Guillera"
+    id: "arXiv:math/0503345"
+    type: "article"
+    location: "https://arxiv.org/abs/math/0503345"
+    relationship: "formalizes"
+    note: "Source of the two 1/pi^2 identities and the second WZ pair; formalized unconditionally in Lean 4 without complex Stirling asymptotics."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The WZ method and flawless WZ pairs"
+    authors:
+      - "Jesus Guillera"
+    id: "arXiv:2503.00570"
+    type: "article"
+    location: "https://arxiv.org/abs/2503.00570"
+    relationship: "background"
+    note: "General flawless WZ pair and periodic Carlson methodology."
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes two exact central-binomial 1/pi^2 series identities by
+    Guillera with zero hypotheses. Does not claim to formalize other
+    1/pi^2 series in Guillera's broader family.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GuilleraPi2.guillera_120_series_identity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GuilleraPi2.guillera_820_series_identity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Google Antigravity Orchestrator"
+      tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback; Python/SymPy only as an untrusted cross-check of WZ polynomial identities"
+      cost:
+        wall_time: "less than one hour (overnight automated session)"
+        hardware: "API-hosted model; local Lean builds on Linux workstation"
+      prompting_notes: "Human specified the target identities and Palomar/black-box verification gates; AI drafted the Lean 4 proof architecture, tactics, and paper exposition."
+  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel. Python/SymPy were used only as untrusted sanity checks prior to Lean kernel compilation."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The human author is not a specialist in hypergeometric WZ pairs,
+    complex analysis, or Carlson's theorem and followed a black-box
+    verification workflow: inspecting only the zero-hypothesis Challenge
+    statements, AxiomAudit.lean, and automated build/comparator gates.
+
+alignment:
+  namespace: "GuilleraPi2"
+  statements:
+    - source: "Guillera (2002/2005) 120-polynomial 1/pi^2 identity (32/pi^2)"
+      lean: "GuilleraPi2.guillera_120_series_identity"
+      module: "Challenge"
+      status: "proved"
+      note: "The Solution declaration has the same name and type as the Challenge declaration."
+    - source: "Guillera (2002/2005) 820-polynomial 1/pi^2 identity (128/pi^2)"
+      lean: "GuilleraPi2.guillera_820_series_identity"
+      module: "Challenge"
+      status: "proved"
+      note: "The Solution declaration has the same name and type as the Challenge declaration."
+
+acknowledgements: "Lean, Mathlib4, Jesus Guillera, and the Palomar Registry maintainers."
