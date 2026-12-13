@@ -48,7 +48,7 @@ lake exe cache get
 
 ### Palomar Comparator check
 
-Requires `bwrap` (bubblewrap) and no pre-existing `.lake` directory (run from a clean checkout):
+Requires `bwrap` (bubblewrap); can be run from a clean checkout or an existing workspace:
 
 ```bash
 python3 scripts/check-lean-sources.py
@@ -74,8 +74,8 @@ python3 scripts/check-lean-sources.py
 
 ## AI-Assisted Provenance & Black-Box Workflow
 
-- **Mathematical Lineage:** Both series and their WZ proof were given by Jesús Guillera (2002/2003; `arXiv:math/0503345`). Note that Google DeepMind's `formal-conjectures` repository does not currently include conjectures for Guillera's $1/\pi^2$ series.
-- **AI-Assisted Disclosure:** Constructed using **Google Antigravity Orchestrator with Gemini 4 Neon**, with Python/SymPy used solely as an untrusted cross-check of WZ polynomial identities before Lean kernel compilation, and **GitHub Copilot** additionally used for an independent pre-submission review of repository structure, statement fidelity, and Palomar metadata. The human author is not a specialist in the complex-analytic, Wilf–Zeilberger, and Carlson-theorem techniques inside the proof and follows a kernel-checked black-box approach—inspecting the zero-hypothesis statements in `Challenge.lean`, the axiom audit, and automated build/comparator gates—while the internal Lean proofs and technical exposition in the accompanying paper were drafted by AI from the verified Lean artifact.
+- **Mathematical Lineage:** The two $1/\pi^2$ series identities and their WZ pairs are from Jesús Guillera (2002/2003; `arXiv:math/0503345`), while the periodic Carlson-strip closure follows Guillera (2025; `arXiv:2503.00570`). Note that Google DeepMind's `formal-conjectures` repository does not currently include conjectures for Guillera's $1/\pi^2$ series.
+- **AI-Assisted Disclosure:** Constructed using **Google Antigravity Orchestrator with Gemini 4 Neon Medium** (subscription-based usage), with Python/SymPy used solely as an untrusted cross-check of WZ polynomial identities before Lean kernel compilation, and **GitHub Copilot Fusion (free tier)** additionally used for an independent pre-submission review of repository structure, statement fidelity, and Palomar metadata. The human author is not a specialist in the complex-analytic, Wilf–Zeilberger, and Carlson-theorem techniques inside the proof and follows a kernel-checked black-box approach—inspecting the zero-hypothesis statements in `Challenge.lean`, the axiom audit, and automated build/comparator gates—while the internal Lean proofs and technical exposition in the accompanying paper were drafted by AI from the verified Lean artifact.
 - **Paper:** [`paper/GuilleraPi2.pdf`](./paper/GuilleraPi2.pdf)
 
 ## License

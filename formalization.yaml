@@ -27,7 +27,7 @@ sources:
     type: "article"
     location: "https://arxiv.org/abs/math/0503345"
     relationship: "adapts"
-    note: "Source of the two 1/pi^2 identities and the second WZ pair; adapts Guillera's WZ-pair and periodic-Carlson approach while replacing complex Stirling asymptotics with Beta-integral and split-product strip bounds."
+    note: "WZ pair and identities from Guillera (2002/2005); periodic Carlson-strip closure follows arXiv:2503.00570."
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The WZ method and flawless WZ pairs"
@@ -36,8 +36,8 @@ sources:
     id: "arXiv:2503.00570"
     type: "article"
     location: "https://arxiv.org/abs/2503.00570"
-    relationship: "background"
-    note: "General flawless WZ pair and periodic Carlson methodology."
+    relationship: "adapts"
+    note: "Adapts Guillera's flawless WZ pair and periodic Carlson-strip closure, replacing complex Stirling asymptotics with Beta-integral and split-product strip bounds."
     license: "unknown"
     author_endorsement: "not-contacted"
 
@@ -64,14 +64,21 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Gemini 4 Neon"]
+      models: ["Gemini 4 Neon Medium"]
       framework: "Google Antigravity Orchestrator"
       tool_setup: "Lean 4, Mathlib4, Lake build/tool-loop feedback; Python/SymPy only as an untrusted cross-check of WZ polynomial identities"
       cost:
-        wall_time: "less than one hour (overnight automated session)"
-        hardware: "API-hosted model; local Lean builds on Linux workstation"
+        wall_time: "a couple of hours"
+        spend_usd: "subscription-based usage"
+        hardware: "API-hosted model; Lean builds on a local Dell Precision 7820 Tower (Intel Xeon Bronze 3104, 6 cores @ 1.70 GHz, 32 GB RAM, NVIDIA Quadro P1000 unused, Ubuntu 26.04.1 LTS)"
       prompting_notes: "Human specified the target identities and Palomar/black-box verification gates; AI drafted the Lean 4 proof architecture, tactics, and paper exposition."
-  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel. Python/SymPy were used only as untrusted sanity checks prior to Lean kernel compilation. GitHub Copilot was also used for an independent pre-submission review of repository structure, statement fidelity, and Palomar metadata."
+    - method: "copilot"
+      framework: "GitHub Copilot Fusion (free tier)"
+      cost:
+        spend_usd: 0
+      prompting_notes: "Used for independent pre-submission review of repository structure, statement fidelity, and Palomar metadata."
+  spend_usd: "Antigravity subscription-based usage; GitHub Copilot Fusion used on the free tier ($0)"
+  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel. Python/SymPy were used only as untrusted sanity checks prior to Lean kernel compilation."
 
 fidelity:
   divergences: "none known"
@@ -100,5 +107,10 @@ alignment:
       module: "Challenge"
       status: "proved"
       note: "The Solution declaration has the same name and type as the Challenge declaration."
+
+related_formalizations:
+  - id: "https://github.com/pusulurikrishna/AIAssistedLeanGourevitch"
+    relationship: "adapts"
+    note: "Shares the reusable periodic Carlson strip theorem (PeriodicCarlson.lean) and Beta-integral/split-product strip-bound architecture."
 
 acknowledgements: "Lean, Mathlib4, Jesus Guillera, and the Palomar Registry maintainers."
