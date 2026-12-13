@@ -71,7 +71,7 @@ Splitting $(\tfrac12-k)_{2N-1}$ at integer $0\le k < N$ gives $|(\tfrac12-k)_{2N
 \end{enumerate}
 
 \section{Methods: AI-Assisted Verification and Artifacts}
-Developed via \textbf{Google Antigravity Orchestrator with Gemini~4 Neon} on Lean~4 (\texttt{v4.37.0-rc2}) and \texttt{Mathlib4} (pinned at \texttt{6ac5f8c0c080241a2bb1a2241cbb1d5a067e4cd7}), with Python/SymPy used solely as an untrusted polynomial cross-check prior to Lean compilation. The human author followed a black-box verification workflow, auditing only the theorem statements in \texttt{Challenge.lean} and the automated gates.
+Developed via \textbf{Google Antigravity Orchestrator with Gemini~4 Neon} on Lean~4 (\texttt{v4.37.0-rc2}) and \texttt{Mathlib4} (pinned at \texttt{6ac5f8c0c080241a2bb1a2241cbb1d5a067e4cd7}), with Python/SymPy used solely as an untrusted polynomial cross-check prior to Lean compilation, and \textbf{GitHub Copilot} additionally used for an independent pre-submission review of repository structure, statement fidelity, and Palomar metadata. The human author followed a black-box verification workflow, auditing only the theorem statements in \texttt{Challenge.lean} and the automated gates.
 
 \begin{table}[ht]
 \centering

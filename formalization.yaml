@@ -26,8 +26,8 @@ sources:
     id: "arXiv:math/0503345"
     type: "article"
     location: "https://arxiv.org/abs/math/0503345"
-    relationship: "formalizes"
-    note: "Source of the two 1/pi^2 identities and the second WZ pair; formalized unconditionally in Lean 4 without complex Stirling asymptotics."
+    relationship: "adapts"
+    note: "Source of the two 1/pi^2 identities and the second WZ pair; adapts Guillera's WZ-pair and periodic-Carlson approach while replacing complex Stirling asymptotics with Beta-integral and split-product strip bounds."
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The WZ method and flawless WZ pairs"
@@ -71,7 +71,7 @@ automation:
         wall_time: "less than one hour (overnight automated session)"
         hardware: "API-hosted model; local Lean builds on Linux workstation"
       prompting_notes: "Human specified the target identities and Palomar/black-box verification gates; AI drafted the Lean 4 proof architecture, tactics, and paper exposition."
-  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel. Python/SymPy were used only as untrusted sanity checks prior to Lean kernel compilation."
+  notes: "All theorem proofs are verified exclusively by the Lean 4 kernel. Python/SymPy were used only as untrusted sanity checks prior to Lean kernel compilation. GitHub Copilot was also used for an independent pre-submission review of repository structure, statement fidelity, and Palomar metadata."
 
 fidelity:
   divergences: "none known"
@@ -84,6 +84,8 @@ review:
     complex analysis, or Carlson's theorem and followed a black-box
     verification workflow: inspecting only the zero-hypothesis Challenge
     statements, AxiomAudit.lean, and automated build/comparator gates.
+    GitHub Copilot additionally performed an independent pre-submission
+    review of repository eligibility, statement fidelity, and Palomar metadata.
 
 alignment:
   namespace: "GuilleraPi2"
